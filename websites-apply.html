@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Apply for a free website · Jan Trautwein</title>
+  <meta name="description" content="A short application for a free website for your impact business.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Lora:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#19302a;--paper:#e5f0e8;--card:#f4f8f4;--muted:#59746c;--line:#b8cec1;--sun:#fab700;--max:740px}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Manrope,sans-serif}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:url('images/paper-bg.jpg');background-size:600px}nav,main{position:relative}nav{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%}nav a{color:var(--ink);text-decoration:none;font:600 11px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase}.back{color:var(--muted);letter-spacing:.08em!important}.wrap{max-width:var(--max);margin:auto;padding:64px 28px 90px}.eyebrow,.step-label{font:600 11px/1 DM Mono,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6a857d}.eyebrow{color:#7c5b00;margin-bottom:22px}.progress{height:4px;background:#c9d9ce;margin:34px 0 13px;border-radius:9px;overflow:hidden}.progress i{display:block;height:100%;width:25%;background:var(--sun);transition:width .35s ease}.progress-copy{display:flex;justify-content:space-between;font:11px DM Mono,monospace;color:var(--muted)}h1{font:600 clamp(2.3rem,7vw,4.4rem)/1.04 Lora,serif;letter-spacing:-.045em;margin:0 0 20px}h2{font:600 clamp(1.8rem,5vw,2.7rem)/1.12 Lora,serif;letter-spacing:-.035em;margin:0 0 12px}.intro{font:18px/1.65 Lora,serif;color:var(--muted);max-width:630px}.commitment{margin:33px 0;padding:18px 21px;border-left:3px solid var(--sun);background:#eef5ef;color:var(--ink)}form{margin-top:42px}.field{margin:0 0 22px}.field label{display:block;font-weight:700;margin:0 0 8px}.hint{display:block;color:var(--muted);font-size:13px;margin:-3px 0 9px}input,textarea{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.55);padding:15px 16px;border-radius:7px;color:var(--ink);font:inherit;outline:none}textarea{min-height:124px;resize:vertical}input:focus,textarea:focus{border-color:#6d927f;box-shadow:0 0 0 3px rgba(250,183,0,.18)}.choices{display:grid;gap:10px}.choice{position:relative;display:block;border:1px solid var(--line);background:rgba(255,255,255,.42);border-radius:8px;padding:15px 48px 15px 16px;cursor:pointer;transition:.18s}.choice input{position:absolute;opacity:0;pointer-events:none}.choice:has(input:checked){border-color:#668e78;background:#e6f1e8;box-shadow:inset 0 0 0 1px #668e78}.choice:after{content:"";position:absolute;right:17px;top:50%;width:16px;height:16px;border:1px solid #91aca0;border-radius:50%;transform:translateY(-50%)}.choice:has(input:checked):after{background:var(--sun);border:4px solid #fff;box-shadow:0 0 0 1px #c49000}.actions{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:38px}.button{border:0;border-radius:7px;padding:15px 22px;background:var(--sun);color:var(--ink);font:700 14px Manrope,sans-serif;cursor:pointer}.button:hover{background:#e9aa00}.secondary{background:transparent;border:0;color:var(--muted);font:600 14px Manrope,sans-serif;cursor:pointer;padding:10px}.saved{font:12px DM Mono,monospace;color:#668e78}.error{color:#a83d2e;font-size:14px;margin-top:12px}.hidden{display:none!important}.note{margin-top:28px;color:var(--muted);font-size:13px}.success{padding:34px;border:1px solid var(--line);background:rgba(244,248,244,.76);border-radius:10px}.success h1{font-size:clamp(2.1rem,6vw,3.6rem)}@media(max-width:560px){.wrap{padding-top:45px}.actions{margin-top:28px}.commitment{margin:25px 0}}
+  
+  .choices.multi .choice:has(input:checked):after{border-radius:4px}.choices.multi .choice:after{border-radius:4px}.choice.check-agree{padding-right:16px;padding-left:46px}.choice.check-agree:after{left:17px;right:auto}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body><nav><a href="index.html">Jan Trautwein</a><a class="back" href="websites.html">← Back to the offer</a></nav><main class="wrap"><div id="application"></div></main>
+<script>
+const KEY='jan.website.application.v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'{"step":0,"answers":{}}');
+const steps=[
+ {label:'Your business',title:'Tell me about your business.',intro:'This takes about five minutes. Your answers are saved on this device as you go.',fields:[
+  ['business_name','Business name','text',true],
+  ['website','Current website','url',false,null,'If you have one. Start with https://'],
+  ['what','What does your business do?','textarea',true,null,'One or two sentences is enough.'],
+  ['impact','What impact do you create, and for whom?','textarea',true]]},
+ {label:'Size',title:'A few numbers.',intro:'I ask so I can choose businesses where a better website makes a real difference. Your answers stay private.',fields:[
+  ['team','Team size','choice',true,['Just me','2 to 5','6 to 20','21 to 50','More than 50']],
+  ['revenue','Yearly revenue','choice',true,['Under €100k','€100k to €250k','€250k to €1M','€1M to €5M','More than €5M']],
+  ['profit','Yearly profit','choice',false,['Loss','About break-even','Under €50k','€50k to €250k','More than €250k','I prefer not to say']]]},
+ {label:'Your website',title:'What does your website need?',intro:'Rough answers are fine. We go into detail on the call.',fields:[
+  ['not_working','What is not working on your current website?','textarea',true],
+  ['pages','Which pages do you think you need?','multi',false,['Home','About','Services or offers','Impact','Team','Blog or stories','Contact','Something else']],
+  ['deadline','Is there a date you need it by?','text',false,null,'For example a launch, an event or a funding round.']]},
+ {label:'You',title:'And a little about you.',intro:'Last step.',fields:[
+  ['name','Your name','text',true],
+  ['role','Your role','text',true],
+  ['email','Your email','email',true],
+  ['goal','What do you want your business to make possible in the next 12 months?','textarea',true],
+  ['source','How did you hear about this?','text',false],
+  ['portfolio','','agree',true,'I am happy for Jan to show the finished site and our story in his portfolio.']]}
+];
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function field(f){let [id,label,type,required,options,hint]=f;let value=state.answers[id]||'';let body='';
+ if(type==='choice')body='<div class="choices" role="radiogroup">'+options.map(x=>'<label class="choice"><input type="radio" name="'+id+'" value="'+esc(x)+'" '+(value===x?'checked':'')+' '+(required?'required':'')+'>'+esc(x)+'</label>').join('')+'</div>';
+ else if(type==='multi'){let vals=Array.isArray(value)?value:[];body='<div class="choices multi">'+options.map(x=>'<label class="choice"><input type="checkbox" name="'+id+'" value="'+esc(x)+'" '+(vals.includes(x)?'checked':'')+'>'+esc(x)+'</label>').join('')+'</div>'}
+ else if(type==='agree')body='<label class="choice check-agree"><input type="checkbox" name="'+id+'" value="yes" '+(value==='yes'?'checked':'')+' required>'+esc(options)+'</label>';
+ else if(type==='textarea')body='<textarea name="'+id+'" '+(required?'required':'')+'>'+esc(value)+'</textarea>';
+ else body='<input name="'+id+'" type="'+type+'" value="'+esc(value)+'" '+(required?'required':'')+'>';
+ return '<div class="field">'+(label?'<label>'+esc(label)+(required?'':' <span style="font-weight:400;color:var(--muted)">(optional)</span>')+'</label>':'')+(hint?'<span class="hint">'+esc(hint)+'</span>':'')+body+'</div>'}
+function render(){let s=steps[state.step],last=state.step===steps.length-1;
+ document.querySelector('#application').innerHTML='<div class="eyebrow">Free website application</div><div class="progress"><i style="width:'+((state.step+1)/steps.length*100)+'%"></i></div><div class="progress-copy"><span>'+s.label+'</span><span>'+(state.step+1)+' of '+steps.length+'</span></div><form id="form" novalidate><h2>'+s.title+'</h2><p class="intro">'+s.intro+'</p>'+s.fields.map(field).join('')+'<div class="actions"><button class="secondary '+(state.step?'':'hidden')+'" type="button" id="back">Back</button><span class="saved">'+(state.step?'Saved on this device':'')+'</span><button class="button" type="submit">'+(last?'Send my application':'Continue')+'</button></div><p id="error" class="error hidden"></p></form><p class="note">Your answers are private. I use them only to review your application and to contact you.</p>';
+ let form=document.querySelector('#form');form.onchange=handleChange;form.oninput=handleChange;form.onsubmit=next;
+ let back=document.querySelector('#back');if(back)back.onclick=()=>{state.step--;persist();render();scrollTo(0,0)}}
+function handleChange(e){let t=e.target;if(!t.name)return;
+ if(t.type==='checkbox'&&t.name!=='portfolio'){state.answers[t.name]=[...document.querySelectorAll('input[name="'+t.name+'"]:checked')].map(x=>x.value)}
+ else if(t.name==='portfolio'){state.answers.portfolio=t.checked?'yes':''}
+ else state.answers[t.name]=t.value;persist()}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+function showError(msg){let er=document.querySelector('#error');er.textContent=msg;er.classList.remove('hidden')}
+async function send(){let email=new FormData();email.append('access_key','a077514e-a332-4b1d-aa27-c6aaafed462a');email.append('subject','Free website application: '+(state.answers.business_name||'')+' ('+(state.answers.revenue||'')+')');email.append('from_name','jantrautwein.com free website application');if(state.answers.email)email.append('replyto',state.answers.email);
+ for(let s of steps)for(let f of s.fields){let v=state.answers[f[0]];email.append(f[1]||(f[0]==='portfolio'?'Portfolio permission':f[0]),Array.isArray(v)?v.join(', '):(v||''))}
+ let r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:email,headers:{'Accept':'application/json'}});if(!r.ok)throw Error();let d=await r.json();if(!d.success)throw Error()}
+async function next(e){e.preventDefault();let form=e.currentTarget;if(!form.checkValidity()){form.reportValidity();return}
+ if(state.step<steps.length-1){state.step++;persist();render();scrollTo(0,0);if(window.posthog)posthog.capture('website_application_step',{step:state.step});return}
+ let btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
+ try{await send()}catch(err){btn.disabled=false;btn.textContent='Send my application';showError('That did not go through. Your answers are kept on this device. Please try again in a moment.');return}
+ if(window.posthog)posthog.capture('website_application_sent',{revenue:state.answers.revenue,team:state.answers.team});
+ localStorage.removeItem(KEY);
+ document.querySelector('#application').innerHTML='<section class="success"><div class="eyebrow">Application received</div><h1>Thank you.</h1><p class="intro">I read every application myself. If your business is a good fit for this month, I will email you within a week to book our one-hour call.</p><p><a href="websites.html">Back to the offer</a></p></section>';scrollTo(0,0)}
+render();
+</script>
+<script src="analytics.js?v=20261116u4" defer></script>
+</body>
+</html>

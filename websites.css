@@ -1,0 +1,33 @@
+/* Free websites page: small additions on top of main-concept/app.css */
+.ws-facts{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.ws-facts li:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--bronze);margin:0 9px 2px 0}
+.websites-page .coaching-work li{align-items:flex-start}
+.websites-page .coaching-work li small{display:block;font:400 13px/1.8 Manrope,sans-serif;color:#b9b7b0;margin-top:6px;max-width:44ch}
+.ws-exchange{width:83%;max-width:1280px;margin:0 auto;padding:105px 0;display:grid;grid-template-columns:1fr 1fr;gap:10%}
+.ws-exchange h2,.ws-fit h2,.ws-about h2{font:400 clamp(32px,3.6vw,52px)/1.16 Lora,serif;letter-spacing:-.05em;margin:22px 0 30px}
+.ws-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ws-list li{position:relative;padding:17px 0 17px 30px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.7;color:var(--ink)}
+.ws-list li:before{content:"";position:absolute;left:2px;top:25px;width:12px;height:6px;border-left:1.5px solid var(--deep);border-bottom:1.5px solid var(--deep);transform:rotate(-45deg)}
+.ws-list-no li{color:var(--muted)}
+.ws-list-no li:before{width:12px;height:0;border-left:0;border-bottom:1.5px solid var(--muted);transform:none;top:29px}
+.ws-fit{background:var(--surface);padding:105px max(8%,calc((100% - 1220px)/2))}
+.ws-fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10%}
+.ws-fit h3{font:400 24px/1.3 Lora,serif;letter-spacing:-.03em;margin:0 0 20px}
+.ws-about{width:83%;max-width:1000px;margin:0 auto;padding:105px 0;display:grid;grid-template-columns:260px 1fr;gap:8%;align-items:center}
+.ws-about img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.ws-about p:not(.eyebrow){font-size:15px;line-height:1.9;color:var(--muted);max-width:52ch}
+.ws-link{display:inline-flex;gap:10px;align-items:center;margin-top:22px;font-size:12px;font-weight:600;color:var(--deep);border-bottom:1px solid currentColor;padding-bottom:3px}
+.websites-page .faq{padding-top:95px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:900px){
+ .ws-exchange{width:82%;padding:65px 0;grid-template-columns:1fr;gap:55px}
+ .ws-fit{padding:65px 9%}
+ .ws-fit-grid{grid-template-columns:1fr;gap:45px}
+ .ws-exchange h2,.ws-fit h2,.ws-about h2{font-size:34px}
+ .ws-about{width:82%;padding:65px 0;grid-template-columns:1fr;gap:30px}
+ .ws-about img{width:170px}
+ .ws-list li{font-size:13px}
+ .ws-about p:not(.eyebrow){font-size:13px}
+}
